@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Raithe Raju Portal</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding-top: 150px;
+  text-align: center;
+  min-height: 100vh;
+
+  /* ✅ Background Image */
+  background: url("background.jpg") no-repeat center center fixed;
+  background-size: cover;
+}
+
+/* Header */
+.main-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  padding: 15px;
+  background: rgba(0, 128, 0, 0.85);
+  color: white;
+}
+
+/* Footer */
+.main-footer {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  padding: 10px;
+  background: rgba(10, 86, 91, 0.85);
+  color: white;
+}
+
+/* Pages */
+.page {
+  display: none;
+  padding: 20px;
+  width: 400px;
+  margin: auto;
+}
+.active { display: block; }
+
+/* Buttons */
+button {
+  background: green;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  margin: 8px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+button:hover { background: darkgreen; }
+.back-btn { background: black; }
+
+/* Inputs */
+input {
+  padding: 8px;
+  width: 80%;
+  margin: 5px 0;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+</style>
+</head>
+
+<body>
+
+<header class="main-header">
+  <h1>🌾 Raithe Raju Portal</h1>
+</header>
+
+<main>
+
+<!-- Home -->
+<div class="page active" id="home">
+  <h2>Select User Type</h2>
+  <button onclick="showPage('farmerLogin')">Farmer</button>
+  <button onclick="showPage('industryLogin')">Industry</button>
+</div>
+
+<!-- Farmer Login -->
+<div class="page" id="farmerLogin">
+  <h2>Farmer Login</h2>
+  <input type="text" placeholder="Name"><br>
+  <input type="tel" placeholder="Phone"><br>
+  <input type="text" placeholder="Location"><br>
+  <button onclick="sendOTP()">Send OTP</button>
+  <button class="back-btn" onclick="showPage('home')">Back</button>
+</div>
+
+<!-- Industry Login -->
+<div class="page" id="industryLogin">
+  <h2>Industry Login</h2>
+  <input type="text" placeholder="Company Name"><br>
+  <input type="tel" placeholder="Contact Number"><br>
+  <button onclick="showPage('home')">Login</button>
+  <button class="back-btn" onclick="showPage('home')">Back</button>
+</div>
+
+<!-- OTP Page -->
+<div class="page" id="otpPage">
+  <h2>OTP Verification</h2>
+  <input id="otpInput" placeholder="Enter OTP"><br>
+  <button onclick="verifyOTP()">Verify</button>
+  <button class="back-btn" onclick="showPage('farmerLogin')">Back</button>
+</div>
+
+<!-- Farmer Dashboard -->
+<div class="page" id="farmerDashboard">
+  <h2>Farmer Dashboard</h2>
+  <button onclick="showPage('cropPage')">Upload Crop</button>
+  <button class="back-btn" onclick="showPage('home')">Logout</button>
+</div>
+
+<!-- Crop Upload -->
+<div class="page" id="cropPage">
+  <h2>Upload Crop Details</h2>
+  <input placeholder="Crop Name"><br>
+  <input placeholder="Quantity"><br>
+  <button onclick="saveCrop()">Save</button>
+  <button class="back-btn" onclick="showPage('farmerDashboard')">Back</button>
+</div>
+
+</main>
+
+<footer class="main-footer">
+  For help contact: 0123456789
+</footer>
+
+<script>
+let generatedOTP = "";
+
+function showPage(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+
+function generateOTP() {
+  return Math.floor(1000 + Math.random() * 9000).toString();
+}
+
+function sendOTP() {
+  generatedOTP = generateOTP();
+  alert("Your OTP is: " + generatedOTP);
+  showPage('otpPage');
+}
+
+function verifyOTP() {
+  let otp = document.getElementById('otpInput').value;
+  if (otp === generatedOTP) {
+    alert("Login Successful!");
+    showPage('farmerDashboard');
+  } else {
+    alert("Wrong OTP");
+  }
+}
+
+function saveCrop() {
+  alert("Crop Saved Successfully!");
+  showPage('farmerDashboard');
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
